@@ -20,40 +20,40 @@
   </div>
 </header>
 <main>
-  <section class="page-hero"><div class="container"><div class="kicker">Личный кабинет</div><h1>Аккаунт</h1><p class="lead">Войди в свой аккаунт, чтобы в будущем получить доступ к личному кабинету и инструментам администрации VANOVICH667 SMP.</p></div></section>
+  <section class="page-hero"><div class="container"><div class="kicker">Личный кабинет</div><h1>Аккаунт</h1><p class="lead">Создай аккаунт или войди, чтобы пользоваться личным кабинетом VANOVICH667 SMP.</p></div></section>
   <div class="container page-main">
     <section>
       <div class="form-card">
-        <h2 class="section-title">Вход в аккаунт</h2>
-        <p class="lead">Используй email и пароль, зарегистрированные в Firebase Authentication.</p>
+        <h2 class="section-title">Вход или регистрация</h2>
+        <p class="lead">Используй Email и пароль. Пароль должен содержать не менее 6 символов.</p>
         <form id="account-login-form">
           <div class="form-grid">
             <div class="field field-full"><label for="account-email">Email *</label><input id="account-email" name="email" type="email" autocomplete="username" maxlength="120" required placeholder="name@example.com"></div>
-            <div class="field field-full"><label for="account-password">Пароль *</label><input id="account-password" name="password" type="password" autocomplete="current-password" required placeholder="Введи пароль"></div>
+            <div class="field field-full"><label for="account-password">Пароль *</label><input id="account-password" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Введи пароль"></div>
           </div>
           <button class="btn btn-primary form-submit" type="submit">Войти</button>
-          <p class="form-note">Регистрация и вход пока не активированы: сначала нужно подключить Firebase Authentication к сайту.</p>
+          <p class="form-note">Для нового пользователя нажми «Создать аккаунт». Не передавай пароль другим людям.</p>
         </form>
       </div>
     </section>
     <section>
-      <h2 class="section-title">Панель администратора</h2>
-      <div class="card">
+      <h2 class="section-title">Личный кабинет</h2>
+      <div class="card" id="account-panel">
         <div class="card-icon">♛</div>
-        <h2>Доступ только для администратора</h2>
-        <p>После настройки Firebase здесь появятся инструменты управления обращениями поддержки, сообщениями пользователей и информацией сайта.</p>
-        <p class="form-note">Администратор будет определяться по UID Firebase, который назначается владельцу проекта. Нельзя просто сделать администратором любого пользователя по введённому имени или email — права должны проверяться безопасными правилами Firebase.</p>
+        <h2>Проверка аккаунта</h2>
+        <p>После входа здесь появится информация о твоём аккаунте и доступных функциях.</p>
       </div>
     </section>
     <section>
       <h2 class="section-title">Безопасность аккаунта</h2>
       <div class="feature-list">
         <article class="card"><h3>Не передавай пароль</h3><p>Администраторы не должны просить у тебя пароль или код входа.</p></article>
-        <article class="card"><h3>Защита доступа</h3><p>Права администратора будут назначаться отдельно и проверяться на стороне Firebase.</p></article>
+        <article class="card"><h3>Защита доступа</h3><p>Администраторские права назначаются отдельно и проверяются Firebase, а не по введённому имени.</p></article>
       </div>
     </section>
   </div>
 </main>
 <footer><div class="container footer-row"><span>© 2026 VANOVICH667 SMP. Не связан с Mojang Studios и Microsoft.</span><nav class="footer-links"><a href="../index.html">Главная</a><a href="about.html">Про нас</a><a href="shop.html">Магазин</a><a href="contacts.html">Контакты</a><a href="support.html">Поддержка</a><a href="account.html">Аккаунт</a></nav></div></footer>
+<script type="module" src="../js/firebase.js"></script>
 </body>
 </html>
