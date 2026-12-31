@@ -8,6 +8,21 @@ service cloud.firestore {
       return signedIn() && request.auth.token.admin == true;
     }
 
+    function isModerator() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/moderators/$(request.auth.uid))
+        && get(/databases/$(database)/documents/moderators/$(request.auth.uid)).data.active == true;
+    }
+
+    function isStaff() {
+      return isAdmin() || isModerator();
+    }
+
+    match /moderators/{moderatorId} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == moderatorId);
+      allow create, update, delete: if isAdmin();
+    }
+
     match /users/{userId} {
       allow create: if signedIn()
         && request.auth.uid == userId
@@ -32,7 +47,11 @@ service cloud.firestore {
       && request.resource.data.message.size() >= 10
       && request.resource.data.message.size() <= 4000
       && request.resource.data.status == "new";
-      allow read, update, delete: if isAdmin();
+      allow read: if isStaff();
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
+        && request.resource.data.status in ["new", "in_progress", "closed"];
+      allow delete: if isAdmin();
     }
 
     match /coinOrders/{orderId} {
@@ -76,7 +95,11 @@ service cloud.firestore {
       && request.resource.data.message.size() >= 10
       && request.resource.data.message.size() <= 3000
       && request.resource.data.status == "new";
-      allow read, update, delete: if isAdmin();
+      allow read: if isStaff();
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
+        && request.resource.data.status in ["new", "in_progress", "closed"];
+      allow delete: if isAdmin();
     }
   }
 }
