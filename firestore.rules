@@ -26,10 +26,10 @@ service cloud.firestore {
     match /moderationApplications/{applicationId} {
       allow create: if request.resource.data.keys().hasAll([
         "name","age","nickname","platform","discord","experience","reason",
-        "availability","rulesAccepted","status","createdAt"
+        "availability","rulesAccepted","moderatorConductAccepted","status","createdAt"
       ]) && request.resource.data.keys().hasOnly([
         "name","age","nickname","platform","discord","experience","reason",
-        "availability","rulesAccepted","status","createdAt"
+        "availability","rulesAccepted","moderatorConductAccepted","status","createdAt"
       ])
       && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
       && request.resource.data.age is int && request.resource.data.age >= 9 && request.resource.data.age <= 99
@@ -40,6 +40,7 @@ service cloud.firestore {
       && request.resource.data.reason is string && request.resource.data.reason.size() >= 20 && request.resource.data.reason.size() <= 2000
       && request.resource.data.availability is string && request.resource.data.availability.size() >= 5 && request.resource.data.availability.size() <= 500
       && request.resource.data.rulesAccepted == true
+      && request.resource.data.moderatorConductAccepted == true
       && request.resource.data.status == "new"
       && request.resource.data.createdAt == request.time;
       allow read: if isStaff();
