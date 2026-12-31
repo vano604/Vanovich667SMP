@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#171b3b"/><stop offset=".62" stop-color="#5b3551"/><stop offset="1" stop-color="#f07a32"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe8a1"/><stop offset="1" stop-color="#f48a43"/></linearGradient>
+ <pattern id="pixel" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 0h32v32H0zM32 32h32v32H32z" fill="#ffffff" opacity=".025"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1190" cy="245" r="112" fill="url(#sun)" opacity=".9"/>
+<path d="M0 520 210 350 360 500 570 300 790 520 1000 360 1210 520 1430 330 1600 470V900H0Z" fill="#252b46"/>
+<path d="M0 600 230 450 430 610 650 420 880 620 1110 455 1350 620 1510 480 1600 550V900H0Z" fill="#303b45"/>
+<path d="M0 690 250 580 460 700 700 555 930 700 1170 570 1400 700 1600 610V900H0Z" fill="#263a36"/>
+<path d="M0 760 300 650 510 760 760 635 1000 760 1240 650 1460 760 1600 700V900H0Z" fill="#1c302b"/>
+<g fill="#172b27">
+ <path d="M170 610h90v150h-90z"/><path d="M190 520h50v100h-50z"/><path d="M130 570h150v55H130z"/>
+ <path d="M1330 570h100v180h-100z"/><path d="M1350 475h60v110h-60z"/><path d="M1295 530h170v65h-170z"/>
+ <path d="M480 675h70v110h-70z"/><path d="M495 610h40v70h-40z"/><path d="M455 645h120v45H455z"/>
+</g>
+<g>
+ <path d="M0 790h1600v110H0z" fill="#17231f"/>
+ <path d="M0 790h1600v22H0z" fill="#53634a"/>
+ <path d="M260 690h300v100H260z" fill="#8b573a"/><path d="M260 670h300v30H260z" fill="#c48a4e"/>
+ <path d="M300 600h220v70H300z" fill="#b97843"/><path d="M330 540h160v60H330z" fill="#d49b58"/>
+ <path d="M350 510h120v30H350z" fill="#e2b56b"/>
+ <path d="M1050 700h280v90h-280z" fill="#6b4838"/><path d="M1080 650h220v50h-220z" fill="#a36d45"/>
+ <path d="M1110 600h160v50h-160z" fill="#c18a50"/>
+</g>
+<g fill="#f4b65d" opacity=".9"><rect x="380" y="570" width="28" height="28"/><rect x="440" y="570" width="28" height="28"/><rect x="1140" y="675" width="25" height="25"/></g>
+<g fill="#d9e4ff" opacity=".8"><rect x="160" y="170" width="5" height="5"/><rect x="380" y="115" width="4" height="4"/><rect x="740" y="185" width="5" height="5"/><rect x="920" y="95" width="4" height="4"/><rect x="1450" y="175" width="5" height="5"/><rect x="80" y="320" width="4" height="4"/></g>
+<rect width="1600" height="900" fill="url(#pixel)"/>
+<rect y="875" width="1600" height="25" fill="#ff7a1a" opacity=".75"/>
+</svg>
