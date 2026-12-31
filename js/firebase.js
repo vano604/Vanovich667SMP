@@ -149,11 +149,17 @@ if (accountForm) {
           status.textContent = "Права администратора выданы. Обнови страницу.";
           setTimeout(() => location.reload(), 1200);
         } catch (error) {
-          status.textContent = error.code === "functions/unauthenticated"
+          console.error("Admin activation error:", error);
+          const code = error.code || "unknown";
+          status.textContent = code === "functions/unauthenticated"
             ? "Сначала войди в аккаунт."
-            : error.code === "functions/permission-denied"
-              ? "Неверный код или активация уже закрыта."
-              : "Не удалось активировать администратора. Проверь, опубликована ли функция Firebase.";
+            : code === "functions/permission-denied"
+              ? "Код неверный, активация уже использована или этот аккаунт не разрешён."
+              : code === "functions/not-found"
+                ? "Функция не опубликована. Нужно развернуть activateFirstAdmin в Firebase."
+                : code === "functions/internal"
+                  ? "Ошибка внутри функции Firebase. Откройте журналы Cloud Functions."
+                  : `Ошибка активации: ${code}. Проверь публикацию функции и секрет ADMIN_SETUP_CODE.`;
           activateButton.disabled = false;
         }
       });
