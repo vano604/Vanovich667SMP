@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Вход в аккаунт VANOVICH667 SMP.">
+  <title>Аккаунт — VANOVICH667 SMP</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">V6</span><span><small>VANOVICH667</small><strong>SMP PROJECT</strong></span></a>
+    <input class="menu-check" type="checkbox" id="menu-check">
+    <label class="menu-button" for="menu-check" aria-label="Открыть меню"><span></span><span></span><span></span></label>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="../index.html">Главная</a><a href="about.html">Про нас</a><a href="shop.html">Магазин</a><a href="contacts.html">Контакты</a><a href="support.html">Поддержка</a><a class="active" href="account.html">Аккаунт</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero"><div class="container"><div class="kicker">Личный кабинет</div><h1>Аккаунт</h1><p class="lead">Войди в свой аккаунт, чтобы в будущем получить доступ к личному кабинету и инструментам администрации VANOVICH667 SMP.</p></div></section>
+  <div class="container page-main">
+    <section>
+      <div class="form-card">
+        <h2 class="section-title">Вход в аккаунт</h2>
+        <p class="lead">Используй email и пароль, зарегистрированные в Firebase Authentication.</p>
+        <form id="account-login-form">
+          <div class="form-grid">
+            <div class="field field-full"><label for="account-email">Email *</label><input id="account-email" name="email" type="email" autocomplete="username" maxlength="120" required placeholder="name@example.com"></div>
+            <div class="field field-full"><label for="account-password">Пароль *</label><input id="account-password" name="password" type="password" autocomplete="current-password" required placeholder="Введи пароль"></div>
+          </div>
+          <button class="btn btn-primary form-submit" type="submit">Войти</button>
+          <p class="form-note">Регистрация и вход пока не активированы: сначала нужно подключить Firebase Authentication к сайту.</p>
+        </form>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Панель администратора</h2>
+      <div class="card">
+        <div class="card-icon">♛</div>
+        <h2>Доступ только для администратора</h2>
+        <p>После настройки Firebase здесь появятся инструменты управления обращениями поддержки, сообщениями пользователей и информацией сайта.</p>
+        <p class="form-note">Администратор будет определяться по UID Firebase, который назначается владельцу проекта. Нельзя просто сделать администратором любого пользователя по введённому имени или email — права должны проверяться безопасными правилами Firebase.</p>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Безопасность аккаунта</h2>
+      <div class="feature-list">
+        <article class="card"><h3>Не передавай пароль</h3><p>Администраторы не должны просить у тебя пароль или код входа.</p></article>
+        <article class="card"><h3>Защита доступа</h3><p>Права администратора будут назначаться отдельно и проверяться на стороне Firebase.</p></article>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="container footer-row"><span>© 2026 VANOVICH667 SMP. Не связан с Mojang Studios и Microsoft.</span><nav class="footer-links"><a href="../index.html">Главная</a><a href="about.html">Про нас</a><a href="shop.html">Магазин</a><a href="contacts.html">Контакты</a><a href="support.html">Поддержка</a><a href="account.html">Аккаунт</a></nav></div></footer>
+</body>
+</html>
