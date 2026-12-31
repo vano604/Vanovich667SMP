@@ -32,6 +32,7 @@ form.addEventListener("submit", async (event) => {
       reason: String(values.reason || "").trim(),
       availability: String(values.availability || "").trim(),
       rulesAccepted: values.rulesAccepted === "yes",
+      moderatorConductAccepted: values.moderatorConductAccepted === "yes",
       status: "new",
       createdAt: serverTimestamp()
     });
