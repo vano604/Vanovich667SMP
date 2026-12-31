@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == "user"
+        && request.resource.data.email == request.auth.token.email;
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /supportRequests/{requestId} {
+      allow create: if request.resource.data.keys().hasOnly([
+        "name","email","nickname","platform","category","reportedPlayer","message","status","createdAt"
+      ])
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.name.size() <= 60
+      && request.resource.data.email is string
+      && request.resource.data.email.size() <= 120
+      && request.resource.data.nickname is string
+      && request.resource.data.nickname.size() <= 32
+      && request.resource.data.message is string
+      && request.resource.data.message.size() >= 10
+      && request.resource.data.message.size() <= 4000
+      && request.resource.data.status == "new";
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /contactMessages/{messageId} {
+      allow create: if request.resource.data.keys().hasOnly([
+        "name","email","nickname","topic","message","status","createdAt"
+      ])
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.name.size() <= 60
+      && request.resource.data.email is string
+      && request.resource.data.email.size() <= 120
+      && request.resource.data.message is string
+      && request.resource.data.message.size() >= 10
+      && request.resource.data.message.size() <= 3000
+      && request.resource.data.status == "new";
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
