@@ -45,6 +45,8 @@ function friendlyError(error) {
 
 const accountForm = document.getElementById("account-login-form");
 if (accountForm) {
+  const accountSection = accountForm.closest("section");
+  const panel = document.getElementById("account-panel");
   const passwordInput = document.getElementById("account-password");
   const loginButton = accountForm.querySelector('button[type="submit"]');
   const registerButton = document.createElement("button");
@@ -60,7 +62,6 @@ if (accountForm) {
     loginButton.disabled = true;
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      showStatus(accountForm, "Вход выполнен успешно.");
     } catch (error) {
       showStatus(accountForm, friendlyError(error), true);
     } finally {
@@ -83,7 +84,6 @@ if (accountForm) {
         role: "user",
         createdAt: serverTimestamp()
       });
-      showStatus(accountForm, "Аккаунт создан! Ты вошёл в систему.");
     } catch (error) {
       showStatus(accountForm, friendlyError(error), true);
     } finally {
@@ -91,24 +91,43 @@ if (accountForm) {
     }
   });
 
-  const panel = document.querySelector(".page-main section:nth-child(2) .card");
   onAuthStateChanged(auth, async (user) => {
     if (!panel) return;
+    panel.querySelectorAll(".account-session-control").forEach((element) => element.remove());
+
     if (!user) {
-      panel.querySelector("p").textContent = "Войди в аккаунт, чтобы увидеть доступные функции. Администраторские инструменты доступны только аккаунтам с подтверждёнными правами.";
+      if (accountSection) accountSection.hidden = false;
+      panel.querySelector(".card-icon").textContent = "♛";
+      panel.querySelector("h2").textContent = "Проверка аккаунта";
+      panel.querySelector("p").textContent = "После входа здесь появится информация о твоём аккаунте и доступных функциях.";
       return;
     }
+
+    // После успешного входа полностью скрываем форму Email/пароля.
+    if (accountSection) accountSection.hidden = true;
     const token = await user.getIdTokenResult(true);
+    panel.querySelector(".card-icon").textContent = token.claims.admin ? "♛" : "👤";
     panel.querySelector("h2").textContent = token.claims.admin ? "Панель администратора" : "Личный кабинет";
     panel.querySelector("p").textContent = token.claims.admin
-      ? "Права администратора подтверждены. Здесь будут доступны обращения поддержки и сообщения пользователей."
-      : `Ты вошёл как ${user.email}. UID аккаунта: ${user.uid}. У тебя обычный доступ.`;
+      ? `Ты вошёл как ${user.email}. Права администратора подтверждены.`
+      : `Ты вошёл как ${user.email}. У тебя обычный доступ.`;
+
+    const uid = document.createElement("p");
+    uid.className = "form-note account-session-control";
+    uid.textContent = `UID: ${user.uid}`;
+    panel.append(uid);
+
     const logout = document.createElement("button");
-    logout.className = "btn";
+    logout.type = "button";
+    logout.className = "btn account-session-control";
+    logout.style.marginTop = "18px";
     logout.textContent = "Выйти из аккаунта";
     logout.addEventListener("click", async () => {
-      await signOut(auth);
-      location.reload();
+      try {
+        await signOut(auth);
+      } catch (error) {
+        logout.insertAdjacentText("afterend", " Не удалось выйти. Попробуй ещё раз.");
+      }
     });
     panel.append(logout);
   });
