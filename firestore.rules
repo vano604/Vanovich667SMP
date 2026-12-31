@@ -36,6 +36,43 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    match /moderationApplications/{applicationId} {
+      allow create: if request.resource.data.keys().hasAll([
+        "name","nickname","platform","contact","experience","reason",
+        "availability","rulesAccepted","status","createdAt"
+      ])
+      && request.resource.data.keys().hasOnly([
+        "name","nickname","platform","contact","experience","reason",
+        "availability","rulesAccepted","status","createdAt"
+      ])
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.name.size() <= 60
+      && request.resource.data.nickname is string
+      && request.resource.data.nickname.size() > 0
+      && request.resource.data.nickname.size() <= 32
+      && request.resource.data.platform in ["Java Edition","Bedrock Edition","Обе версии"]
+      && request.resource.data.contact is string
+      && request.resource.data.contact.size() > 0
+      && request.resource.data.contact.size() <= 100
+      && request.resource.data.experience is string
+      && request.resource.data.experience.size() <= 1200
+      && request.resource.data.reason is string
+      && request.resource.data.reason.size() >= 20
+      && request.resource.data.reason.size() <= 2000
+      && request.resource.data.availability is string
+      && request.resource.data.availability.size() >= 5
+      && request.resource.data.availability.size() <= 500
+      && request.resource.data.rulesAccepted == true
+      && request.resource.data.status == "new"
+      && request.resource.data.createdAt == request.time;
+      allow read: if isStaff();
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status","updatedAt"])
+        && request.resource.data.status in ["new","reviewed"];
+      allow delete: if isAdmin();
+    }
+
     match /supportRequests/{requestId} {
       allow create: if request.resource.data.keys().hasOnly([
         "name","email","nickname","platform","category","reportedPlayer","message","status","createdAt"
