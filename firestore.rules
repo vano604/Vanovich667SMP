@@ -9,9 +9,13 @@ service cloud.firestore {
     }
 
     function isModerator() {
-      return signedIn()
-        && exists(/databases/$(database)/documents/moderators/$(request.auth.uid))
-        && get(/databases/$(database)/documents/moderators/$(request.auth.uid)).data.active == true;
+      return signedIn() && (
+        request.auth.token.moderator == true
+        || (
+          exists(/databases/$(database)/documents/moderators/$(request.auth.uid))
+          && get(/databases/$(database)/documents/moderators/$(request.auth.uid)).data.active == true
+        )
+      );
     }
 
     function isStaff() {
