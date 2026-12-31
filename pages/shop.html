@@ -12,7 +12,7 @@
 .coin-card.featured{border-color:#ff7a1a99;box-shadow:0 0 28px #ff7a1a12}
 .coin-symbol{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#ff7a1a1c;color:#ffad55;font-size:25px}
 .coin-amount{font-size:clamp(25px,3vw,34px);font-weight:900;line-height:1.1;overflow-wrap:anywhere}.coin-label{color:var(--muted);font-size:13px}.coin-price{font-size:25px;font-weight:900;color:var(--orange);margin-top:auto}
-.coin-buy{width:100%;border:0;opacity:.65;cursor:not-allowed}
+.coin-buy{width:100%;border:0;cursor:pointer}.order-panel{display:none;margin:28px 0;padding:24px;background:#17161e;border:1px solid var(--line);border-radius:18px}.order-panel.open{display:block}.order-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.order-form label{display:grid;gap:7px;color:#eee;font-weight:600}.order-form input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0d0c12;color:#fff;font:inherit}.order-form .wide{grid-column:1/-1}.order-form button{width:100%}.order-hint{color:var(--muted);font-size:13px}.order-status{margin-top:14px}.order-status.error{color:#ff8b83}.order-status.success{color:#9ee6ad}@media(max-width:560px){.order-form{grid-template-columns:1fr}.order-form .wide{grid-column:auto}}
 .shop-warning{margin:28px 0;padding:22px;border:1px solid #ffb34766;background:#ffb34710;border-radius:16px}
 .shop-warning strong{color:#ffc16b}.shop-warning p{margin:8px 0 0;color:#ded6ca}
 .shop-state{padding:18px 20px;border:1px solid var(--line);background:#ffffff08;border-radius:14px;color:var(--muted)}
@@ -32,19 +32,104 @@
 <section>
 <div class="kicker">Игровая валюта</div><h2 class="section-title">Выбери набор монет</h2>
 <div class="coin-grid">
-<article class="coin-card"><div class="coin-symbol">◈</div><h3>Стартовый</h3><div class="coin-amount">100 000</div><div class="coin-label">монет</div><div class="coin-price">49 MDL</div><button class="btn btn-primary coin-buy" type="button" disabled>Скоро доступно</button></article>
-<article class="coin-card"><div class="coin-symbol">◈</div><h3>Продвинутый</h3><div class="coin-amount">500 000</div><div class="coin-label">монет</div><div class="coin-price">149 MDL</div><button class="btn btn-primary coin-buy" type="button" disabled>Скоро доступно</button></article>
-<article class="coin-card featured"><div class="coin-symbol">✦</div><h3>Большой</h3><div class="coin-amount">1 000 000</div><div class="coin-label">монет</div><div class="coin-price">249 MDL</div><button class="btn btn-primary coin-buy" type="button" disabled>Скоро доступно</button></article>
-<article class="coin-card"><div class="coin-symbol">✦</div><h3>Миллионер</h3><div class="coin-amount">10 000 000</div><div class="coin-label">монет</div><div class="coin-price">499 MDL</div><button class="btn btn-primary coin-buy" type="button" disabled>Скоро доступно</button></article>
-<article class="coin-card"><div class="coin-symbol">◆</div><h3>Богач</h3><div class="coin-amount">100 000 000</div><div class="coin-label">монет</div><div class="coin-price">999 MDL</div><button class="btn btn-primary coin-buy" type="button" disabled>Скоро доступно</button></article>
-<article class="coin-card"><div class="coin-symbol">👑</div><h3>Максимальный</h3><div class="coin-amount">1 000 000 000</div><div class="coin-label">монет</div><div class="coin-price">1 999 MDL</div><button class="btn btn-primary coin-buy" type="button" disabled>Скоро доступно</button></article>
+<article class="coin-card"><div class="coin-symbol">◈</div><h3>Стартовый</h3><div class="coin-amount">100 000</div><div class="coin-label">монет</div><div class="coin-price">49 MDL</div><button class="btn btn-primary coin-buy" type="button" data-package="Стартовый" data-coins="100 000" data-price="49">Купить</button></article>
+<article class="coin-card"><div class="coin-symbol">◈</div><h3>Продвинутый</h3><div class="coin-amount">500 000</div><div class="coin-label">монет</div><div class="coin-price">149 MDL</div><button class="btn btn-primary coin-buy" type="button" data-package="Продвинутый" data-coins="500 000" data-price="149">Купить</button></article>
+<article class="coin-card featured"><div class="coin-symbol">✦</div><h3>Большой</h3><div class="coin-amount">1 000 000</div><div class="coin-label">монет</div><div class="coin-price">249 MDL</div><button class="btn btn-primary coin-buy" type="button" data-package="Большой" data-coins="1 000 000" data-price="249">Купить</button></article>
+<article class="coin-card"><div class="coin-symbol">✦</div><h3>Миллионер</h3><div class="coin-amount">10 000 000</div><div class="coin-label">монет</div><div class="coin-price">499 MDL</div><button class="btn btn-primary coin-buy" type="button" data-package="Миллионер" data-coins="10 000 000" data-price="499">Купить</button></article>
+<article class="coin-card"><div class="coin-symbol">◆</div><h3>Богач</h3><div class="coin-amount">100 000 000</div><div class="coin-label">монет</div><div class="coin-price">999 MDL</div><button class="btn btn-primary coin-buy" type="button" data-package="Богач" data-coins="100 000 000" data-price="999">Купить</button></article>
+<article class="coin-card"><div class="coin-symbol">👑</div><h3>Максимальный</h3><div class="coin-amount">1 000 000 000</div><div class="coin-label">монет</div><div class="coin-price">1 999 MDL</div><button class="btn btn-primary coin-buy" type="button" data-package="Максимальный" data-coins="1 000 000 000" data-price="1 999">Купить</button></article>
 </div>
+</section>
+<section class="order-panel" id="order-panel" aria-labelledby="order-title">
+  <div class="kicker">Оформление заказа</div>
+  <h2 class="section-title" id="order-title">Данные для покупки</h2>
+  <p id="selected-package">Выбранный набор: —</p>
+  <form class="order-form" id="coin-order-form">
+    <label>Ник игрока в Minecraft
+      <input name="nickname" type="text" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]+" autocomplete="off" placeholder="Например, Player123" required>
+    </label>
+    <label>Твоё имя
+      <input name="name" type="text" maxlength="60" autocomplete="name" placeholder="Как к тебе обращаться" required>
+    </label>
+    <label class="wide">Email для связи
+      <input name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" required>
+    </label>
+    <p class="order-hint wide">Email нужен только для связи по этому заказу, если возникнет проблема. Не вводи пароли или коды подтверждения.</p>
+    <button class="btn btn-primary wide" type="submit">Отправить заявку</button>
+  </form>
+  <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
 </section>
 <section>
 <div class="shop-warning" role="note"><strong>⚠ Важно: будь на сервере во время выдачи!</strong><p>Перед оплатой обязательно подключись к VANOVICH667 SMP и оставайся на сервере, пока монеты не появятся на твоём балансе. Укажи точный игровой ник. Если игрок выйдет с сервера или временно отключится, выдача может задержаться до повторного подключения.</p></div>
-<div class="shop-state"><strong>Покупки пока отключены.</strong> Мы ещё не подключили платёжную систему и автоматическую выдачу монет. Не отправляй деньги вручную и не оплачивай покупки по ссылкам из личных сообщений. Кнопки покупки станут активны после настройки официальной оплаты.</div>
+<div class="shop-state"><strong>Важно:</strong> кнопка «Купить» отправляет только заявку с данными заказа в Firebase. Оплата и автоматическая выдача монет пока не подключены. После отправки заявки не переводи деньги вручную и дождись официального запуска оплаты.</div>
 </section>
 <section><h2 class="section-title">Как будет проходить покупка</h2><div class="feature-list"><article class="card"><h3>01. Подключись к серверу</h3><p>Зайди на VANOVICH667 SMP перед оформлением заказа.</p></article><article class="card"><h3>02. Выбери монеты</h3><p>Выбери набор и внимательно проверь игровой ник.</p></article><article class="card"><h3>03. Оплати заказ</h3><p>Оплата будет проходить через официальную платёжную страницу.</p></article><article class="card"><h3>04. Получи монеты</h3><p>После подтверждения платежа система отправит запрос на выдачу монет и проверит результат, чтобы не начислить один платёж дважды.</p></article></div></section>
 </div></main>
 <footer><div class="container footer-row"><span>© 2026 VANOVICH667 SMP. Не связан с Mojang Studios и Microsoft.</span><nav class="footer-links"><a href="../index.html">Главная</a><a href="about.html">Про нас</a><a href="shop.html">Магазин</a><a href="contacts.html">Контакты</a><a href="support.html">Поддержка</a></nav></div></footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA2PFm_9-r-K22Nd-KT-n_uOazERqKoKBg",
+  authDomain: "vanovich667smp.firebaseapp.com",
+  projectId: "vanovich667smp",
+  storageBucket: "vanovich667smp.firebasestorage.app",
+  messagingSenderId: "302411862277",
+  appId: "1:302411862277:web:c5bc59b5324714aae1a76c"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+const panel = document.getElementById("order-panel");
+const form = document.getElementById("coin-order-form");
+const status = document.getElementById("order-status");
+const selectedText = document.getElementById("selected-package");
+let selectedPackage = null;
+
+document.querySelectorAll(".coin-buy").forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedPackage = {
+      packageName: button.dataset.package,
+      coins: button.dataset.coins,
+      price: Number(button.dataset.price)
+    };
+    selectedText.textContent = `Выбранный набор: ${selectedPackage.packageName} — ${selectedPackage.coins} монет за ${selectedPackage.price} MDL`;
+    status.textContent = "";
+    status.className = "order-status";
+    panel.classList.add("open");
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    form.elements.nickname.focus();
+  });
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!selectedPackage || !form.reportValidity()) return;
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  status.textContent = "Отправляем заявку...";
+  status.className = "order-status";
+  const data = new FormData(form);
+  try {
+    await addDoc(collection(db, "coinOrders"), {
+      ...selectedPackage,
+      nickname: String(data.get("nickname")).trim(),
+      name: String(data.get("name")).trim(),
+      email: String(data.get("email")).trim(),
+      status: "new",
+      createdAt: serverTimestamp()
+    });
+    form.reset();
+    status.textContent = "Заявка сохранена! Администрация сможет увидеть её в Firebase. Это ещё не оплата — дождись официального запуска платёжной системы.";
+    status.className = "order-status success";
+  } catch (error) {
+    console.error("Coin order error:", error);
+    status.textContent = error.code === "permission-denied"
+      ? "Firebase отклонил заявку. Опубликуй обновлённые правила Firestore."
+      : "Не удалось отправить заявку. Проверь подключение и попробуй ещё раз.";
+    status.className = "order-status error";
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+</script>
 </body></html>
