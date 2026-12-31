@@ -19,6 +19,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const functions = getFunctions(app, "us-central1");
 
 function showStatus(form, message, error = false) {
   let status = form.querySelector(".firebase-status");
@@ -116,6 +117,46 @@ if (accountForm) {
     uid.className = "form-note account-session-control";
     uid.textContent = `UID: ${user.uid}`;
     panel.append(uid);
+
+    if (!token.claims.admin) {
+      const adminSetup = document.createElement("div");
+      adminSetup.className = "account-session-control";
+      adminSetup.style.marginTop = "20px";
+      adminSetup.innerHTML = `
+        <h3>Временная активация администратора</h3>
+        <p class="form-note">Введи одноразовый код, который будет настроен владельцем проекта Firebase.</p>
+        <label for="admin-setup-code">Код активации</label>
+        <input id="admin-setup-code" type="password" autocomplete="off" maxlength="128" placeholder="Введи код">
+        <button type="button" class="btn btn-primary" id="admin-setup-button" style="margin-top:12px">Сделать меня администратором</button>
+        <p class="form-note" id="admin-setup-status" role="status"></p>
+      `;
+      panel.append(adminSetup);
+      const activateButton = adminSetup.querySelector("#admin-setup-button");
+      activateButton.addEventListener("click", async () => {
+        const code = adminSetup.querySelector("#admin-setup-code").value;
+        const status = adminSetup.querySelector("#admin-setup-status");
+        if (!code) {
+          status.textContent = "Введи код активации.";
+          return;
+        }
+        activateButton.disabled = true;
+        status.textContent = "Проверяем код...";
+        try {
+          const activateAdmin = httpsCallable(functions, "activateFirstAdmin");
+          await activateAdmin({ code });
+          await user.getIdToken(true);
+          status.textContent = "Права администратора выданы. Обнови страницу.";
+          setTimeout(() => location.reload(), 1200);
+        } catch (error) {
+          status.textContent = error.code === "functions/unauthenticated"
+            ? "Сначала войди в аккаунт."
+            : error.code === "functions/permission-denied"
+              ? "Неверный код или активация уже закрыта."
+              : "Не удалось активировать администратора. Проверь, опубликована ли функция Firebase.";
+          activateButton.disabled = false;
+        }
+      });
+    }
 
     const logout = document.createElement("button");
     logout.type = "button";
