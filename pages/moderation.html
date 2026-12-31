@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="Подай заявку в команду модерации VANOVICH667 SMP.">
+<title>Набор в модерацию — VANOVICH667 SMP</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav">
+<a class="brand" href="../index.html"><img class="brand-logo" src="https://images.stockcake.com/public/8/6/0/8606af2a-145b-471a-9133-bc7d2c25e26a_medium/floating-voxel-castle-stockcake.jpg" alt="Логотип VANOVICH667 SMP"></a>
+<input class="menu-check" type="checkbox" id="menu-check"><label class="menu-button" for="menu-check" aria-label="Открыть меню"><span></span><span></span><span></span></label>
+<nav class="nav-links" aria-label="Основная навигация"><a href="../index.html">Главная</a><a href="about.html">Про нас</a><a href="shop.html">Магазин</a><a href="contacts.html">Контакты</a><a href="support.html">Поддержка</a><a class="active" href="moderation.html">Набор в модерацию</a></nav>
+</div></header>
+<main>
+<section class="page-hero"><div class="container"><div class="kicker">Команда VANOVICH667 SMP</div><h1>Набор в модерацию</h1><p class="lead">Хочешь помогать игрокам, следить за порядком и участвовать в развитии сервера? Заполни анкету. Администрация рассмотрит заявку и свяжется с тобой по указанному контакту.</p></div></section>
+<div class="container page-main">
+<section><h2 class="section-title">Кого мы ищем?</h2><div class="grid">
+<article class="card"><div class="card-icon">◆</div><h2>Ответственных</h2><p>Соблюдаешь правила сам и умеешь спокойно разбирать спорные ситуации.</p></article>
+<article class="card"><div class="card-icon">◇</div><h2>Активных</h2><p>Готов уделять время серверу и помогать игрокам, когда это необходимо.</p></article>
+<article class="card"><div class="card-icon">✦</div><h2>Командных</h2><p>Умеешь общаться уважительно, слушать других и работать вместе.</p></article>
+</div></section>
+<section><h2 class="section-title">Анкета кандидата</h2><p class="lead">Заполни форму честно и подробно. Не указывай пароли, коды подтверждения, домашний адрес или другие секретные данные. Отправка анкеты не гарантирует принятие в команду.</p>
+<form class="form-card" id="moderation-form">
+<div class="form-grid">
+<div class="field"><label for="app-name">Как к тебе обращаться? *</label><input id="app-name" name="name" type="text" maxlength="60" required placeholder="Имя или псевдоним"></div>
+<div class="field"><label for="app-nickname">Ник в Minecraft *</label><input id="app-nickname" name="nickname" type="text" maxlength="32" required placeholder="Твой игровой ник"></div>
+<div class="field"><label for="app-platform">На какой версии играешь? *</label><select id="app-platform" name="platform" required><option value="">Выбери вариант</option><option>Java Edition</option><option>Bedrock Edition</option><option>Обе версии</option></select></div>
+<div class="field"><label for="app-contact">Контакт для ответа *</label><input id="app-contact" name="contact" type="text" maxlength="100" required placeholder="Email или Discord"></div>
+<div class="field field-full"><label for="app-experience">Есть ли опыт модерации?</label><textarea id="app-experience" name="experience" maxlength="1200" placeholder="Расскажи, если уже помогал на других серверах. Если опыта нет — так и напиши."></textarea></div>
+<div class="field field-full"><label for="app-reason">Почему хочешь стать модератором? *</label><textarea id="app-reason" name="reason" minlength="20" maxlength="2000" required placeholder="Расскажи о своей мотивации и о том, чем сможешь помочь серверу."></textarea></div>
+<div class="field field-full"><label for="app-availability">Когда обычно можешь помогать серверу? *</label><textarea id="app-availability" name="availability" minlength="5" maxlength="500" required placeholder="Например: по будням вечером, по выходным..."></textarea></div>
+</div>
+<label class="field" style="display:flex;flex-direction:row;align-items:flex-start;gap:10px;margin-top:18px"><input type="checkbox" name="rulesAccepted" value="yes" required style="width:18px;height:18px;margin-top:4px;accent-color:var(--orange)"><span>Я согласен соблюдать правила сервера и понимаю, что отправка анкеты не гарантирует получение роли модератора. *</span></label>
+<button class="btn btn-primary form-submit" type="submit">Отправить анкету</button>
+<p class="form-note" id="application-status" role="status" aria-live="polite">Анкета будет сохранена в общей базе Firebase и доступна команде администрации в панели модераторов.</p>
+</form></section>
+</div></main>
+<footer><div class="container footer-row"><span>© 2026 VANOVICH667 SMP. Не связан с Mojang Studios и Microsoft.</span><nav class="footer-links"><a href="../index.html">Главная</a><a href="about.html">Про нас</a><a href="shop.html">Магазин</a><a href="contacts.html">Контакты</a><a href="support.html">Поддержка</a><a href="moderation.html">Набор в модерацию</a></nav></div></footer>
+<script type="module" src="../js/moderation-application.js"></script>
+</body></html>
