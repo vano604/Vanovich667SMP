@@ -24,9 +24,10 @@ form.addEventListener("submit", async (event) => {
   try {
     await addDoc(collection(db, "moderationApplications"), {
       name: String(values.name || "").trim(),
+      age: Number(values.age),
       nickname: String(values.nickname || "").trim(),
       platform: String(values.platform || ""),
-      contact: String(values.contact || "").trim(),
+      discord: String(values.discord || "").trim(),
       experience: String(values.experience || "").trim(),
       reason: String(values.reason || "").trim(),
       availability: String(values.availability || "").trim(),
@@ -35,7 +36,7 @@ form.addEventListener("submit", async (event) => {
       createdAt: serverTimestamp()
     });
     form.reset();
-    status.textContent = "Анкета успешно отправлена! Спасибо. Администрация рассмотрит её.";
+    status.textContent = "Анкета успешно отправлена! Спасибо. Администрация свяжется с тобой в Discord.";
     status.style.color = "#9ee6ad";
   } catch (error) {
     console.error("Moderation application error:", error);
