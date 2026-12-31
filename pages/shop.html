@@ -119,7 +119,7 @@ form.addEventListener("submit", async (event) => {
       createdAt: serverTimestamp()
     });
     form.reset();
-    status.textContent = "Заявка сохранена! Администрация сможет увидеть её в Firebase. Это ещё не оплата — дождись официального запуска платёжной системы.";
+    status.textContent = "Заявка отправлена! Администрация свяжется с вами. Это ещё не оплата — дождитесь официального запуска платёжной системы.";
     status.className = "order-status success";
   } catch (error) {
     console.error("Coin order error:", error);
