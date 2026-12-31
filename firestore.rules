@@ -36,13 +36,18 @@ service cloud.firestore {
     }
 
     match /coinOrders/{orderId} {
-      allow create: if request.resource.data.keys().hasOnly([
+      allow create: if request.resource.data.keys().hasAll([
+        "packageName","coins","price","nickname","name","email","status","createdAt"
+      ])
+      && request.resource.data.keys().hasOnly([
         "packageName","coins","price","nickname","name","email","status","createdAt"
       ])
       && request.resource.data.packageName is string
       && request.resource.data.packageName.size() > 0
       && request.resource.data.packageName.size() <= 40
       && request.resource.data.coins is string
+      && request.resource.data.coins.size() > 0
+      && request.resource.data.coins.size() <= 20
       && request.resource.data.price is number
       && request.resource.data.price > 0
       && request.resource.data.nickname is string
@@ -53,7 +58,8 @@ service cloud.firestore {
       && request.resource.data.email is string
       && request.resource.data.email.size() > 3
       && request.resource.data.email.size() <= 120
-      && request.resource.data.status == "new";
+      && request.resource.data.status == "new"
+      && request.resource.data.createdAt == request.time;
       allow read, update, delete: if isAdmin();
     }
 
