@@ -1,68 +1,44 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() {
-      return request.auth != null;
-    }
-    function isAdmin() {
-      return signedIn() && request.auth.token.admin == true;
-    }
-
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
     function isModerator() {
       return signedIn() && (
         request.auth.token.moderator == true
-        || (
-          exists(/databases/$(database)/documents/moderators/$(request.auth.uid))
-          && get(/databases/$(database)/documents/moderators/$(request.auth.uid)).data.active == true
-        )
+        || (exists(/databases/$(database)/documents/moderators/$(request.auth.uid))
+          && get(/databases/$(database)/documents/moderators/$(request.auth.uid)).data.active == true)
       );
     }
-
-    function isStaff() {
-      return isAdmin() || isModerator();
-    }
+    function isStaff() { return isAdmin() || isModerator(); }
 
     match /moderators/{moderatorId} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == moderatorId);
       allow create, update, delete: if isAdmin();
     }
-
     match /users/{userId} {
-      allow create: if signedIn()
-        && request.auth.uid == userId
+      allow create: if signedIn() && request.auth.uid == userId
         && request.resource.data.role == "user"
         && request.resource.data.email == request.auth.token.email;
       allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
       allow update, delete: if isAdmin();
     }
-
     match /moderationApplications/{applicationId} {
       allow create: if request.resource.data.keys().hasAll([
-        "name","nickname","platform","contact","experience","reason",
+        "name","age","nickname","platform","discord","experience","reason",
+        "availability","rulesAccepted","status","createdAt"
+      ]) && request.resource.data.keys().hasOnly([
+        "name","age","nickname","platform","discord","experience","reason",
         "availability","rulesAccepted","status","createdAt"
       ])
-      && request.resource.data.keys().hasOnly([
-        "name","nickname","platform","contact","experience","reason",
-        "availability","rulesAccepted","status","createdAt"
-      ])
-      && request.resource.data.name is string
-      && request.resource.data.name.size() > 0
-      && request.resource.data.name.size() <= 60
-      && request.resource.data.nickname is string
-      && request.resource.data.nickname.size() > 0
-      && request.resource.data.nickname.size() <= 32
+      && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+      && request.resource.data.age is int && request.resource.data.age >= 9 && request.resource.data.age <= 99
+      && request.resource.data.nickname is string && request.resource.data.nickname.size() > 0 && request.resource.data.nickname.size() <= 32
       && request.resource.data.platform in ["Java Edition","Bedrock Edition","Обе версии"]
-      && request.resource.data.contact is string
-      && request.resource.data.contact.size() > 0
-      && request.resource.data.contact.size() <= 100
-      && request.resource.data.experience is string
-      && request.resource.data.experience.size() <= 1200
-      && request.resource.data.reason is string
-      && request.resource.data.reason.size() >= 20
-      && request.resource.data.reason.size() <= 2000
-      && request.resource.data.availability is string
-      && request.resource.data.availability.size() >= 5
-      && request.resource.data.availability.size() <= 500
+      && request.resource.data.discord is string && request.resource.data.discord.size() > 1 && request.resource.data.discord.size() <= 100
+      && request.resource.data.experience is string && request.resource.data.experience.size() <= 1200
+      && request.resource.data.reason is string && request.resource.data.reason.size() >= 20 && request.resource.data.reason.size() <= 2000
+      && request.resource.data.availability is string && request.resource.data.availability.size() >= 5 && request.resource.data.availability.size() <= 500
       && request.resource.data.rulesAccepted == true
       && request.resource.data.status == "new"
       && request.resource.data.createdAt == request.time;
@@ -72,74 +48,40 @@ service cloud.firestore {
         && request.resource.data.status in ["new","reviewed"];
       allow delete: if isAdmin();
     }
-
     match /supportRequests/{requestId} {
       allow create: if request.resource.data.keys().hasOnly([
         "name","email","nickname","platform","category","reportedPlayer","message","status","createdAt"
-      ])
-      && request.resource.data.name is string
-      && request.resource.data.name.size() > 0
-      && request.resource.data.name.size() <= 60
-      && request.resource.data.email is string
-      && request.resource.data.email.size() <= 120
-      && request.resource.data.nickname is string
-      && request.resource.data.nickname.size() <= 32
-      && request.resource.data.message is string
-      && request.resource.data.message.size() >= 10
-      && request.resource.data.message.size() <= 4000
+      ]) && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+      && request.resource.data.email is string && request.resource.data.email.size() <= 120
+      && request.resource.data.nickname is string && request.resource.data.nickname.size() <= 32
+      && request.resource.data.message is string && request.resource.data.message.size() >= 10 && request.resource.data.message.size() <= 4000
       && request.resource.data.status == "new";
       allow read: if isStaff();
-      allow update: if isStaff()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
-        && request.resource.data.status in ["new", "in_progress", "closed"];
+      allow update: if isStaff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status","updatedAt"])
+        && request.resource.data.status in ["new","in_progress","closed"];
       allow delete: if isAdmin();
     }
-
     match /coinOrders/{orderId} {
-      allow create: if request.resource.data.keys().hasAll([
-        "packageName","coins","price","nickname","name","email","status","createdAt"
-      ])
-      && request.resource.data.keys().hasOnly([
-        "packageName","coins","price","nickname","name","email","status","createdAt"
-      ])
-      && request.resource.data.packageName is string
-      && request.resource.data.packageName.size() > 0
-      && request.resource.data.packageName.size() <= 40
-      && request.resource.data.coins is string
-      && request.resource.data.coins.size() > 0
-      && request.resource.data.coins.size() <= 20
-      && request.resource.data.price is number
-      && request.resource.data.price > 0
-      && request.resource.data.nickname is string
-      && request.resource.data.nickname.matches("^[A-Za-z0-9_]{3,16}$")
-      && request.resource.data.name is string
-      && request.resource.data.name.size() > 0
-      && request.resource.data.name.size() <= 60
-      && request.resource.data.email is string
-      && request.resource.data.email.size() > 3
-      && request.resource.data.email.size() <= 120
-      && request.resource.data.status == "new"
-      && request.resource.data.createdAt == request.time;
+      allow create: if request.resource.data.keys().hasAll(["packageName","coins","price","nickname","name","email","status","createdAt"])
+      && request.resource.data.keys().hasOnly(["packageName","coins","price","nickname","name","email","status","createdAt"])
+      && request.resource.data.packageName is string && request.resource.data.packageName.size() > 0 && request.resource.data.packageName.size() <= 40
+      && request.resource.data.coins is string && request.resource.data.coins.size() > 0 && request.resource.data.coins.size() <= 20
+      && request.resource.data.price is number && request.resource.data.price > 0
+      && request.resource.data.nickname is string && request.resource.data.nickname.matches("^[A-Za-z0-9_]{3,16}$")
+      && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+      && request.resource.data.email is string && request.resource.data.email.size() > 3 && request.resource.data.email.size() <= 120
+      && request.resource.data.status == "new" && request.resource.data.createdAt == request.time;
       allow read, update, delete: if isAdmin();
     }
-
     match /contactMessages/{messageId} {
-      allow create: if request.resource.data.keys().hasOnly([
-        "name","email","nickname","topic","message","status","createdAt"
-      ])
-      && request.resource.data.name is string
-      && request.resource.data.name.size() > 0
-      && request.resource.data.name.size() <= 60
-      && request.resource.data.email is string
-      && request.resource.data.email.size() <= 120
-      && request.resource.data.message is string
-      && request.resource.data.message.size() >= 10
-      && request.resource.data.message.size() <= 3000
+      allow create: if request.resource.data.keys().hasOnly(["name","email","nickname","topic","message","status","createdAt"])
+      && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+      && request.resource.data.email is string && request.resource.data.email.size() <= 120
+      && request.resource.data.message is string && request.resource.data.message.size() >= 10 && request.resource.data.message.size() <= 3000
       && request.resource.data.status == "new";
       allow read: if isStaff();
-      allow update: if isStaff()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "updatedAt"])
-        && request.resource.data.status in ["new", "in_progress", "closed"];
+      allow update: if isStaff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status","updatedAt"])
+        && request.resource.data.status in ["new","in_progress","closed"];
       allow delete: if isAdmin();
     }
   }
